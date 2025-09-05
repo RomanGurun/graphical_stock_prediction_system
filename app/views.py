@@ -368,7 +368,7 @@ def change_password(request):
             conn.close()
 
             messages.success(request, "✅ Password updated successfully.")
-            return redirect("login")  # after change, force re-login
+            return redirect("home")  # after change, force re-login
         else:
             conn.close()
             messages.error(request, "❌ Old password is incorrect. Password not updated.")

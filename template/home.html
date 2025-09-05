@@ -9,6 +9,13 @@
 
     <!-- Form Container -->
     <div class="form-container">
+        <!-- Backend error messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="error">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
         <h2>Enter Values</h2>
         <form method="POST" id="stockForm">
             {% csrf_token %}
