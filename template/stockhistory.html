@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block content %}   
+
+    <!-- Stock Log Container -->
+    <div id="stock-log-container">
+        <h3>Stock Price History</h3>
+        <div class="stock-log">
+            <table class="stock-table">
+                <thead>
+                    <tr>
+                        <th>S.N</th>
+                        <th>Company</th>
+                        <th>Open</th>
+                        <th>High</th>
+                        <th>Low</th>
+                        <th>Volume</th>
+                        <th>Close</th>
+                        <th>% Change</th>
+                        <th>Difference</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for data in stocklog %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ data.company }}</td>
+                        <td>{{ data.open_price }}</td>
+                        <td>{{ data.high_price }}</td>
+                        <td>{{ data.low_price }}</td>
+                        <td>{{ data.volume }}</td>
+                        <td>{{ data.result }}</td>
+                        <td>{{ data.percentage_change }}</td>
+                        <td>{{ data.difference }}</td>
+                        <td>{{ data.timestamp }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="10">No stock history available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!--  showing the chart  -->
+      <!-- Chart Area -->
+        <div class="stock-chart">
+            <br>
+        <br>
+        <h1> Graphical Representation</h1>
+                    <canvas id="stockChart"></canvas>
+        </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById("stockChart").getContext("2d");
+    const stockChart = new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: {{ chart_labels|safe }},
+            datasets: [
+
+                {
+                    label: "Open Price",
+                    data: {{ open_prices|safe }},
+                    borderColor: "orange",
+                    backgroundColor: "rgba(255,165,0,0.2)",
+                    fill: false,
+                    tension: 0.3,
+                    yAxisID: "y"   // main y-axis
+                },
+
+                {
+                    label: "Close Price",
+                    data: {{ close_prices|safe }},
+                    borderColor: "blue",
+                    backgroundColor: "rgba(0,0,255,0.2)",
+                    fill: false,
+                    tension: 0.3,
+                    yAxisID: "y"   // main y-axis
+                },
+
+                  {
+                    label: "Low Price",
+                    data: {{ low_prices|safe }},
+                    borderColor: "red",
+                    backgroundColor: "rgba(255,0,0,0.2)",
+                    fill: false,
+                    tension: 0.3,
+                    yAxisID: "y",
+                },
+                
+                {
+                    label: "Volume",
+                    data: {{ volumes|safe }},
+                    borderColor: "green",
+                    backgroundColor: "rgba(0,255,0,0.2)",
+                    type: "bar",   // show volume as bar chart
+                    yAxisID: "y1"  // secondary y-axis
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            interaction: {
+                mode: "index",
+                intersect: false,
+            },
+            plugins: {
+                legend: { display: true }
+            },
+            scales: {
+                y: {
+                    type: "linear",
+                    display: true,
+                    position: "left",
+                    title: { display: true, text: "Price" }
+                },
+                y1: {
+                    type: "linear",
+                    display: true,
+                    position: "right",
+                    grid: { drawOnChartArea: false },
+                    title: { display: true, text: "Volume" }
+                }
+            }
+        }
+    });
+</script>
+
+
+
+{% endblock %}

@@ -1,0 +1,376 @@
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: black;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .container {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+            width: 350px;
+            text-align: center;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 26px;
+            color: green;
+            font-weight: bold;
+        }
+
+        .input-group {
+            position: relative;
+            width: 100%;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            outline: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: green;
+            box-shadow: 0px 0px 8px rgba(37, 117, 252, 0.5);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 16px;
+            color: #666;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0px 8px 20px rgba(37, 117, 252, 0.4);
+        }
+
+        .error {
+            background: #ffdddd;
+            color: #d8000c;
+            border: 1px solid #d8000c;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: none;
+            opacity: 1;
+            transition: opacity 0.8s ease-out;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 14px;
+            text-decoration: none;
+            color:green;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            color: brown;
+            text-decoration: underline;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome Back</h2>
+
+        <!-- Error Messages -->
+<!-- {% if messages %} -->
+  <!-- {% for message in messages %} -->
+    <!-- <div class="error" style="display:block;"> -->
+        <!-- {{ message }} -->
+    <!-- </div> -->
+  <!-- {% endfor %} -->
+<!-- {% endif %} -->
+
+        <!-- <form method="post" onsubmit="return validateForm()"> -->
+            <!-- {% csrf_token %} -->
+            <!-- <input type="text" id="username" name="username" placeholder="Email" required> -->
+            <!--  -->
+            <!-- <div class="input-group"> -->
+                <!-- <input type="password" id="password" name="password" placeholder="Password" required> -->
+                <!-- <span class="toggle-password" onclick="togglePassword()">👁️</span> -->
+            <!-- </div> -->
+<!-- 
+            <button type="submit">Login</button>
+        </form>
+        <a href="{% url 'signup' %}">Create an account</a>
+    </div>
+
+    <script>
+        function validateForm() {
+            let username = document.getElementById("username").value.trim();
+            let password = document.getElementById("password").value.trim();
+            let errorMsg = document.getElementById("error-msg");
+
+            <!-- if (username.length < 6) {
+                errorMsg.textContent = "Username must be at least 6 characters.";
+                errorMsg.style.display = "block";
+                autoHide(errorMsg);
+                return false;
+            } -->
+            <!-- if (password.length < 6) { -->
+                <!-- errorMsg.textContent = "Password must be at least 6 characters."; -->
+                <!-- errorMsg.style.display = "block"; -->
+                <!-- autoHide(errorMsg); -->
+                <!-- return false; -->
+            <!-- } -->
+
+            <!-- errorMsg.style.display = "none"; -->
+            <!-- return true; -->
+        <!-- } -->
+
+        <!-- function autoHide(element) { -->
+            <!-- setTimeout(() => { -->
+                <!-- element.style.opacity = "0"; -->
+                <!-- setTimeout(() => element.style.display = "none", 800); -->
+            <!-- }, 3000); -->
+        <!-- } -->
+
+     <!-- /   window.onload = function() { -->
+            <!-- let backendError = document.getElementById("backend-error"); -->
+            <!-- if (backendError) { -->
+                <!-- autoHide(backendError); -->
+            <!-- } -->
+        <!-- }; -->
+
+        <!-- function togglePassword() { -->
+            <!-- let passwordInput = document.getElementById("password"); -->
+            <!-- let toggleIcon = document.querySelector(".toggle-password"); -->
+
+            <!-- if (passwordInput.type === "password") { -->
+                <!-- passwordInput.type = "text"; -->
+                <!-- toggleIcon.textContent = "🙈"; -->
+            <!-- } else { -->
+                <!-- passwordInput.type = "password"; -->
+                <!-- toggleIcon.textContent = "👁️"; -->
+            <!-- } -->
+        <!-- } -->
+    <!-- </script> --> 
+<!-- </body> -->
+<!-- </html> -->
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: black;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .container {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+            width: 350px;
+            text-align: center;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 26px;
+            color: green;
+            font-weight: bold;
+            text-align: center;
+            
+        }
+
+        .input-group {
+            position: relative;
+            width: 100%;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            outline: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: green;
+            box-shadow: 0px 0px 8px rgba(37, 117, 252, 0.5);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 16px;
+            color: #666;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0px 8px 20px rgba(37, 117, 252, 0.4);
+        }
+
+        .error {
+            background: #ffdddd;
+            color: #d8000c;
+            border: 1px solid #d8000c;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 14px;
+            text-decoration: none;
+            color: green;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            color: brown;
+            text-decoration: underline;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Login Page</h2>
+
+        <!-- Backend error messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="error">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Frontend validation error -->
+        <div id="error-msg" class="error" style="display:none;"></div>
+
+        <form method="post" onsubmit="return validateForm()">
+            {% csrf_token %}
+            <input type="email" id="username" name="username" placeholder="Email" required>
+            
+            <div class="input-group">
+                <input type="password" id="password" name="password" placeholder="Password" required>
+                <span class="toggle-password" onclick="togglePassword()">👁️</span>
+            </div>
+
+            <button type="submit">Login</button>
+        </form>
+        <a href="{% url 'signup' %}">Create an account</a>
+    </div>
+
+    <script>
+        function validateForm() {
+            let password = document.getElementById("password").value.trim();
+            let errorMsg = document.getElementById("error-msg");
+
+            <!-- if (password.length < 6) {
+                errorMsg.textContent = "Password must be at least 6 characters.";
+                errorMsg.style.display = "block";
+                return false;
+            } -->
+
+            errorMsg.style.display = "none";
+            return true;
+        }
+
+        function togglePassword() {
+            let passwordInput = document.getElementById("password");
+            let toggleIcon = document.querySelector(".toggle-password");
+
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                toggleIcon.textContent = "🙈";
+            } else {
+                passwordInput.type = "password";
+                toggleIcon.textContent = "👁️";
+            }
+        }
+    </script>
+</body>
+</html>

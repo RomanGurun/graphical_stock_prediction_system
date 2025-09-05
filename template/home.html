@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container" style="display:flex; justify-content:center; align-items:center; height:100px;">
+    <h2 style="color:green">{{ request.session.username }} is logged in ✅</h2>
+</div>
+
+
+    <!-- Form Container -->
+    <div class="form-container">
+        <h2>Enter Values</h2>
+        <form method="POST" id="stockForm">
+            {% csrf_token %}
+
+            <!-- Company Selection -->
+            <label for="company">Select Company:</label>
+            <select id="company" name="company" required>
+                <option value="" disabled selected>Select a company</option>
+                {% for company in companies %}
+                    <option value="{{ company }}">{{ company }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="open">Open Price:</label>
+            <input type="number" id="open" name="open" step="any" placeholder="Enter open price" required>
+
+            <label for="high">High Price (Random 0-10% ↑):</label>
+            <input type="number" id="high" name="high" step="any" readonly>
+
+            <label for="low">Low Price (Random 0-10% ↓):</label>
+            <input type="number" id="low" name="low" step="any" readonly>
+
+            <label for="vol">Volume:</label>
+            <input type="number" id="vol" name="vol" step="any" placeholder="Enter volume" required>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <!-- Result Container -->
+    {% if data.result %}
+    <div id="result-container">
+        <h3>Submitted Values</h3>
+        <table class="result-table">
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Open</th>
+                    <th>High</th>
+                    <th>Low</th>
+                    <th>Vol</th>
+                    <th>Close</th>
+                    <th>% Change</th>
+                    <th>Difference</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ data.company }}</td>
+                    <td>{{ data.open }}</td>
+                    <td>{{ data.high }}</td>  <!-- Now displayed properly -->
+                    <td>{{ data.low }}</td>   <!-- Now displayed properly -->
+                    <td>{{ data.vol }}</td>
+                    <td>{{ data.result }}</td>
+                    <td>{{ data.percentage_change }}</td>
+                    <td>{{ data.difference }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+<!-- display the chart  -->
+  <canvas id="stockChart"></canvas>
+
+    </div>
+    {% endif %}
+
+    <!-- js code for showing the chart  -->
+     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById("stockChart").getContext("2d");
+    const stockChart = new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: {{ chart_labels|safe }},
+            datasets: [
+                {
+                    label: "Open Price",
+                    data: {{ open_prices|safe }},
+                    borderColor: "orange",
+                    backgroundColor: "rgba(255, 165, 0, 0.2)",
+                    fill: false,
+                    tension: 0.3
+                },
+                {
+                    label: "Close Price",
+                    data: {{ close_prices|safe }},
+                    borderColor: "blue",
+                    backgroundColor: "rgba(0, 0, 255, 0.2)",
+                    fill: false,
+                    tension: 0.3
+                },
+                {
+                    label: "Low Price",
+                    data: {{ low_prices|safe }},
+                    borderColor: "red",
+                    backgroundColor: "rgba(255, 0, 0, 0.2)",
+                    fill: false,
+                    tension: 0.3
+                },
+                {
+                    label: "Volume",
+                    data: {{ volumes|safe }},
+                    borderColor: "green",
+                    backgroundColor: "rgba(0, 255, 0, 0.2)",
+                    fill: false,
+                    tension: 0.3,
+                    yAxisID: "y1"   // put volume on separate axis
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: true }
+            },
+            scales: {
+                x: { title: { display: true, text: "Record" } },
+                y: { title: { display: true, text: "Price" } },
+                y1: {
+                    position: "right",
+                    title: { display: true, text: "Volume" },
+                    grid: { drawOnChartArea: false } // avoid overlap
+                }
+            }
+        }
+    });
+</script>
+
+    <!-- JavaScript to auto-calculate High and Low with Random % -->
+    <script>
+        document.getElementById("open").addEventListener("input", function() {
+            let openValue = parseFloat(this.value);
+            
+            if (!isNaN(openValue) && openValue > 0) {
+                let highPercent = Math.random() * 10;  // Random 0-10%
+                let lowPercent = Math.random() * 10;   // Random 0-10%
+                
+                let highValue = openValue * (1 + highPercent / 100);
+                let lowValue = openValue * (1 - lowPercent / 100);
+                
+                document.getElementById("high").value = highValue.toFixed(2);
+                document.getElementById("low").value = lowValue.toFixed(2);
+            } else {
+                document.getElementById("high").value = "";
+                document.getElementById("low").value = "";
+            }
+        });
+
+        // Ensure calculated High and Low are sent to backend
+        document.getElementById("stockForm").addEventListener("submit", function() {
+            document.getElementById("high").removeAttribute("readonly");
+            document.getElementById("low").removeAttribute("readonly");
+        });
+    </script>
+
+{% endblock %}
